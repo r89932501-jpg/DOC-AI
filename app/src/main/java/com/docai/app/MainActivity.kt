@@ -26,7 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
-import com.google.mlkit.vision.documentscanner.GmsDocumentScanningOptions
+import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
 
 private val Navy = Color(0xFF080F1E)
@@ -59,14 +59,14 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun startScanner() {
-        val options = GmsDocumentScanningOptions.Builder()
+        val options = GmsDocumentScannerOptions.Builder()
             .setGalleryImportAllowed(true)
             .setPageLimit(20)
             .setResultFormats(
-                GmsDocumentScanningOptions.RESULT_FORMAT_PDF,
-                GmsDocumentScanningOptions.RESULT_FORMAT_JPEG
+                GmsDocumentScannerOptions.RESULT_FORMAT_PDF,
+                GmsDocumentScannerOptions.RESULT_FORMAT_JPEG
             )
-            .setScannerMode(GmsDocumentScanningOptions.SCANNER_MODE_FULL)
+            .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL)
             .build()
         GmsDocumentScanning.getClient(options)
             .getStartScanIntent(this)
